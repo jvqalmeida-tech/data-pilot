@@ -13,6 +13,7 @@ from src.metrics import (
     pedidos_concluidos,
     receita_por_mes,
     receita_total,
+    receita_media_por_cliente,
     taxa_cancelamento,
     ticket_medio,
     total_pedidos,
@@ -49,6 +50,17 @@ TOOLS: list[dict[str, Any]] = [
             "parameters": {"type": "object", "properties": {}},
         },
     },
+    {
+        "type": "function",
+        "function": {
+            "name": "average_revenue_per_customer",
+            "description": "Calcula a receita média por cliente único considerando somente pedidos concluídos. Use quando o usuário perguntar sobre receita média por cliente.",
+            "parameters": {
+                "type": "object",
+                "properties": {}
+            },
+        },
+    },
 ]
 
 
@@ -68,6 +80,9 @@ def execute_tool(name: str, df: pd.DataFrame) -> dict[str, object]:
         },
         "cancellation_rate": lambda: {
             "taxa_cancelamento": taxa_cancelamento(df)
+        },
+            "average_revenue_per_customer": lambda: {
+            "receita_media_por_cliente": receita_media_por_cliente(df)
         },
     }
 
