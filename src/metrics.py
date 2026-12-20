@@ -44,3 +44,14 @@ def receita_por_mes(dados: pd.DataFrame) -> pd.DataFrame:
     """Agrega receita concluída por mês, em ordem cronológica."""
     return (pedidos_concluidos(dados).groupby("mes", as_index=False)["receita"]
             .sum().sort_values("mes"))
+
+
+def receita_media_por_cliente(dados: pd.DataFrame) -> float:
+    """Calcula a receita média por cliente com pedidos concluídos."""
+
+    clientes = clientes_unicos(dados)
+
+    if clientes == 0:
+        return 0.0
+
+    return receita_total(dados) / clientes
