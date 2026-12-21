@@ -75,3 +75,58 @@ Abra main.ipynb na raiz para acompanhar a inspeção dos dados originais, a dist
 ### 🤖 Conversa com os dados
 
 ![Chat com inteligência artificial](chat-data-pilot.png)
+
+## Melhoria implementada: Receita média por cliente
+
+Como evolução do projeto original, foi adicionada uma nova
+métrica chamada **Receita média por cliente**.
+
+Essa métrica calcula quanto cada cliente gerou de receita,
+em média, considerando somente os pedidos concluídos.
+
+A fórmula utilizada é:
+
+**Receita média por cliente = Receita total / Clientes únicos**
+
+### Implementação
+
+A melhoria foi desenvolvida em três partes:
+
+1. **metrics.py:** criação da função `receita_media_por_cliente()`.
+2. **llm.py:** registro da ferramenta `average_revenue_per_customer`.
+3. **app.py:** inclusão do indicador no painel e conexão do chat ao agente.
+
+### Resultados dos testes
+
+O projeto foi testado com 500 pedidos.
+
+| Indicador | Resultado |
+|---|---|
+| Receita total | R$ 653.416,96 |
+| Pedidos concluídos | 295 |
+| Ticket médio | R$ 2.214,97 |
+| Receita média por cliente | R$ 6.951,24 |
+
+### Teste do agente de IA
+
+Foi realizada a pergunta:
+
+**Qual foi a receita média por cliente da loja?**
+
+O assistente respondeu:
+
+**R$ 6.951,24**, considerando apenas pedidos concluídos.
+
+O resultado corresponde ao valor calculado pelo Python
+e apresentado no painel de vendas.
+
+### Configuração segura
+
+A chave de API do OpenRouter é armazenada como um Secret
+do GitHub Codespaces.
+
+O arquivo `.gitignore` impede o versionamento de arquivos
+privados, como `.env`.
+
+O arquivo `.env.example` apresenta as variáveis necessárias
+sem revelar informações sensíveis.
