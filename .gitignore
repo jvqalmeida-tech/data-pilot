@@ -1,0 +1,16 @@
+# Chaves e configurações privadas
+.env
+.env.*
+!.env.example
+
+# Ambiente virtual
+.venv/
+venv/
+
+# Arquivos temporários do Python
+__pycache__/
+*.pyc
+
+# Arquivos temporários
+.ipynb_checkpoints/
+.DS_Store
