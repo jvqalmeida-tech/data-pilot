@@ -65,3 +65,13 @@ A função build_data_context prepara as métricas e os dados mensais. A funçã
 ## Notebook
 
 Abra main.ipynb na raiz para acompanhar a inspeção dos dados originais, a distribuição de variáveis, comparações entre grupos e as etapas Extract, Transform e Load. O encerramento do notebook resume os principais módulos usados pelo painel e pelo assistente.
+
+## Demonstração do Data Pilot
+
+### 📊 Painel de vendas
+
+![Painel de vendas do Data Pilot](painel-data-pilot.png)
+
+### 🤖 Conversa com os dados
+
+![Chat com inteligência artificial](chat-data-pilot.png)
